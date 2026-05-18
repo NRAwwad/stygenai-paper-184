@@ -1,0 +1,314 @@
+%
+% EAMT 2026 paper source
+%
+
+\documentclass[11pt]{article}
+\usepackage{eamt26}
+\usepackage{times}
+\usepackage{url}
+\usepackage{latexsym}
+\usepackage[small,bf]{caption}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\setlength\titlebox{6.5cm}
+
+\newcommand{\confname}{EAMT 2026}
+
+\title{Stylistic Fingerprints of English--Arabic Translation: A Comparative Study of Human-Reviewed and AI-Generated News Texts}
+
+\author{Anonymous submission}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper examines stylistic behaviour in English--Arabic news translation across four conditions: a human-reviewed condition, Google Cloud Translation, OpenAI \texttt{gpt-4o-mini}, and a Qwen-based open-source condition. The study uses a balanced 250-item dataset containing 125 Arabic-source and 125 English-source news units, with short sentences, long sentences, and short paragraphs represented in each direction. We analyse 1,000 translated outputs using sentence length, paragraph structure, token entropy, lexical richness, repetition, source-length ratios, and machine--human paired deltas. The analysis is both quantitative and qualitative: it produces item-level metrics, condition summaries, text-type summaries, paragraph-specific results, overlap audits, visual figures, and close-reading examples. Results show that Google tends to be more expansive for Arabic target texts, while the open-source condition is generally more compressed. For English target texts, the human-reviewed condition has the highest entropy and lexical richness, whereas Google shows the highest bigram repetition. A human--machine overlap audit further shows substantial identity between the human-reviewed and OpenAI outputs, requiring transparent interpretation of OpenAI--human distance. The paper argues that stylistic evaluation of GenAI translation should consider not only adequacy and fluency, but also repetition, redundancy, simplification, lexical variety, and paragraph-level discourse behaviour.
+\end{abstract}
+
+\section{Introduction}
+
+Recent advances in large language models (LLMs) have substantially expanded the landscape of machine translation. Translation is now performed not only by conventional neural MT systems and commercial online engines, but also by prompt-based, instruction-following systems that can generate fluent and contextually adaptive output across many language pairs. This development has renewed interest in translation quality, but it has also exposed a persistent imbalance in how translation output is studied. Adequacy and fluency remain central evaluation concerns, whereas style is still comparatively under-examined \cite{zhang-etal-2023-prompting,he-etal-2024-exploring,liu-etal-2024-evaluation}.
+
+This gap is especially important in GenAI-based translation. LLM outputs are often perceived as highly fluent, yet fluency alone does not guarantee stylistic adequacy. A translation may preserve propositional meaning while still diverging from expected target-language norms in sentence rhythm, lexical density, repetition, discourse organisation, register, or information packaging. In news translation, such differences matter because news discourse is expected to be concise, informationally dense, and stylistically controlled. A translation that is accurate but unnecessarily repetitive, over-expanded, over-smoothed, or lexically flattened may still alter the rhetorical character of the source text.
+
+The present study therefore treats translation style as a measurable and interpretable dimension of quality. Instead of asking only whether a translation is correct, the study asks how different translation conditions organise language. It compares a human-reviewed condition, Google Cloud Translation, a closed-source LLM, and a Qwen-based open-source model on the same set of Arabic and English news texts. This within-item design makes it possible to compare output style for identical source units and to examine whether different systems show consistent tendencies toward expansion, compression, simplification, lexical richness, or repetition.
+
+The study focuses on English--Arabic and Arabic--English translation because this pair combines typological and stylistic asymmetries that can make translation behaviour especially visible. Arabic and English differ in morphology, punctuation conventions, clause structure, and preferred information flow. These differences complicate token-based comparison, but they also make the language pair useful for investigating whether models preserve or reshape news style. Existing Arabic--English MT work has documented recurrent problems in news translation, including omissions, insertions, lexical errors, and fluency issues \cite{abdelaal-alazzawie-2020-news}. Less attention has been paid to systematic stylistic comparison across contemporary translation conditions on the same dataset.
+
+This paper addresses the gap through a balanced 250-item dataset. The dataset contains 125 Arabic-source and 125 English-source news units. Each direction includes 50 short sentences, 50 long sentences, and 25 short paragraphs. The inclusion of paragraph units is deliberate: stylistic behaviour is not limited to individual sentences, and discourse-level changes such as sentence splitting, smoothing, and redundancy may become more visible in paragraph translation.
+
+The study is guided by three research questions:
+
+\begin{itemize}
+\item \textbf{RQ1:} How do human-reviewed, Google, closed-source LLM, and open-source LLM translations differ in measurable style features such as sentence length, entropy, lexical richness, repetition, and source-length ratio?
+\item \textbf{RQ2:} Do stylistic differences vary by translation direction and by text type, especially between sentence-level units and paragraph-level units?
+\item \textbf{RQ3:} What qualitative patterns of simplification, redundancy, compression, register shift, or discourse smoothing correspond to the quantitative differences observed across systems?
+\end{itemize}
+
+The contribution of the paper is threefold. First, it provides a controlled bilingual news dataset for English--Arabic style comparison. Second, it introduces a reproducible analysis pipeline that generates item-level metrics, paired machine--human deltas, text-type summaries, paragraph-specific tables, human--machine overlap audits, close-reading examples, and 16 visual figures. Third, it argues that workflow transparency is essential in GenAI translation studies: because the final human-reviewed file contains substantial overlap with the OpenAI output, OpenAI--human stylistic distance must be interpreted as a property of this reviewed workflow rather than as a fully independent human-versus-machine contrast.
+
+\section{Related Work}
+
+\subsection{Translationese, simplification, and stylistic variation}
+
+Research on translated language has long suggested that translations may display recurrent linguistic tendencies that distinguish them from non-translated texts. Among the most widely discussed tendencies are simplification, explicitation, normalization, and levelling out. Within this broader tradition, simplification has often been examined through corpus-based measures such as sentence length, syntactic complexity, and lexical variety. Liu and Afzaal~\shortcite{liu-afzaal-2021-syntactic}, for instance, analyse translated and non-translated English corpora and report lower syntactic complexity in translated texts, lending support to simplification-based accounts of translational language.
+
+In machine translation research, these questions have increasingly been reformulated as questions of machine translationese. Vanmassenhove et al.~\shortcite{vanmassenhove-etal-2019-lost} show that machine translation systems can exhibit a measurable loss of lexical richness relative to human translation, suggesting that stylistic compression is not merely anecdotal but empirically observable. This finding is particularly relevant for GenAI translation because LLM fluency can mask reductions in lexical variety or stylistic specificity. A fluent output may be acceptable at the level of meaning while still being less varied, more predictable, or more formulaic than a human translation.
+
+Entropy-based approaches have expanded the methodological repertoire available for studying translational style. Yao and Fan~\shortcite{yao-fan-2025-entropy}, for example, compare human translation, neural machine translation, and ChatGPT-based translation across genres using unigram and POS entropy, showing that complexity differences can be examined in a principled quantitative framework. Entropy is useful because it treats style not only as a matter of average length, but also as a matter of distributional variety. A system that repeatedly chooses the same lexical or structural patterns may show lower entropy even if its output remains grammatical.
+
+The present study builds on this work by combining length, entropy, lexical richness, and repetition features. Rather than treating simplification as a single observable phenomenon, it operationalises simplification as a cluster of tendencies: shorter output, shorter sentences, lower entropy, lower lexical richness, and reduced paragraph elaboration. This is important because translated style can shift in multiple ways at once. A system may simplify through compression, through reduced vocabulary range, through shorter sentence structure, or through more predictable phraseology.
+
+\subsection{LLM-based translation and prompting}
+
+A second strand of research focuses specifically on the translation behaviour of large language models. As LLMs have become increasingly capable in multilingual generation, translation has emerged as one of the domains in which prompting strategies can have a substantial effect on output quality and form. Zhang et al.~\shortcite{zhang-etal-2023-prompting} provide a systematic study of prompting for translation and show that prompt design, example quality, and example selection all matter for translation performance. Their findings suggest that variation in LLM translation output is shaped not only by model architecture but also by interaction design.
+
+This insight is developed further by He et al.~\shortcite{he-etal-2024-exploring}, who propose a multi-step prompting framework intended to mimic aspects of the human translation process. Their results indicate that prompting can reduce several kinds of translation problems, including hallucination, omission, and awkward style. For style-oriented research, this is significant because the prompt does not merely request a semantic transformation; it also sets expectations about register, concision, literalness, and formatting.
+
+The present study therefore uses a fixed prompt for the LLM-based systems. The prompt asks the model to preserve meaning, tone, register, named entities, dates, numbers, and paragraph breaks, and to avoid explanation, summarisation, or omission. This design does not eliminate all model-specific variation, but it reduces one source of uncontrolled variability. It also makes the closed-source and open-source LLM conditions more comparable as translation conditions.
+
+\subsection{Evaluating translation beyond adequacy and fluency}
+
+A third body of work addresses translation evaluation itself. Recent studies have argued that machine translation evaluation should be broadened to include richer conceptions of quality and more transparent annotation designs. Liu et al.~\shortcite{liu-etal-2024-evaluation} argue that machine translation research can benefit from translation studies perspectives, particularly from a stronger emphasis on purpose and context when defining quality. In parallel, Qian et al.~\shortcite{qian-etal-2024-large} show that LLM-based evaluation of MT quality is sensitive to what information is provided to the evaluator, including references, error descriptions, and annotation guidelines.
+
+Relatedly, Song et al.~\shortcite{song-etal-2025-enhancing} demonstrate that comparative judgement can improve agreement in human evaluation of machine translation. Their findings are relevant for style-oriented studies because stylistic differences are often subtle and may be easier to observe in comparative rather than isolated assessment settings. A sentence may not contain an obvious error, yet it may still sound more redundant, more literal, more compressed, or less news-like than another translation of the same source.
+
+The present work follows this comparative logic. It aligns all four outputs for the same source item and compares the machine outputs with the human-reviewed output using paired deltas. It also generates qualitative examples for close reading, because numerical indicators alone cannot determine whether a shorter or more repetitive translation is stylistically better or worse. The role of the metrics is therefore diagnostic: they identify patterns and cases that require interpretation.
+
+\subsection{Machine translationese in news and the Arabic--English setting}
+
+News translation is a particularly useful domain for stylistic comparison because it combines high informational density with relatively stable communicative goals. Recent work on news translation has shown that machine translationese can be detected in this genre using feature-based analysis. In English--Chinese news translation, Kong and Macken~\shortcite{kong-macken-2025-decoding} find that both NMT and LLM outputs are distinguishable from original target-language news texts, with differences emerging in sentence length, conjunction use, and lexical diversity.
+
+In the Arabic--English context, previous work has identified persistent quality issues in machine-translated news texts. Abdelaal and Alazzawie~\shortcite{abdelaal-alazzawie-2020-news} analyse Google Translate output for Arabic-to-English news translation and report recurrent problems such as insertions, deletions, lexical errors, and fluency issues. While such studies are valuable, they mainly approach translation quality through error typologies and adequacy-oriented criteria. Less attention has been paid to the broader stylistic behaviour of outputs across human-reviewed translation, commercial GenAI, open-source LLMs, and online MT systems on the same dataset.
+
+The present study positions Arabic--English news translation as a test case for style-sensitive GenAI evaluation. It extends previous work by including both translation directions, by separating short sentences, long sentences, and paragraphs, and by comparing four translation conditions on identical source items. It also adds a workflow audit, measuring overlap between the final human-reviewed translations and machine outputs, because human review and AI drafting are increasingly common in real translation practice.
+
+\section{Methodology}
+
+\subsection{Study design and dataset}
+
+This study adopts a within-item comparative design. Each source item is translated under all four conditions, which makes it possible to compare outputs for the same input rather than comparing unrelated text samples. The dataset consists of 250 news-related source units: 125 Arabic-source items translated into English and 125 English-source items translated into Arabic. Each translation direction contains 50 short sentences, 50 long sentences, and 25 short paragraphs, as shown in Table~\ref{tab:dataset}.
+
+The final dataset was prepared as a controlled study set rather than as an automatically accepted web scrape. The source units were selected to be complete, readable, news-related, and sufficiently self-contained for translation comparison. Items that would not support stylistic analysis, such as title-only strings, fragmentary lines, captions, ticker-like numerical material, or text dependent on missing context, were not included in the final study set. The final public dataset therefore begins from the 250 selected items rather than from earlier collection material.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llr}
+\toprule
+Source language & Text type & Items \\
+\midrule
+Arabic & Short sentence & 50 \\
+Arabic & Long sentence & 50 \\
+Arabic & Paragraph & 25 \\
+English & Short sentence & 50 \\
+English & Long sentence & 50 \\
+English & Paragraph & 25 \\
+\midrule
+Total & & 250 \\
+\bottomrule
+\end{tabular}
+\caption{Composition of the 250-item study dataset.}
+\label{tab:dataset}
+\end{table}
+
+The inclusion of paragraph units is important because stylistic drift may become more visible in connected discourse than in isolated sentence translation. Paragraphs allow the analysis to observe discourse-level behaviour such as sentence splitting, clause smoothing, redundancy, and the preservation or loss of paragraph rhythm. This design therefore supports both sentence-level and paragraph-level comparison.
+
+\subsection{Translation conditions}
+
+Each source unit was translated under four conditions. Google Translate was accessed through the Google Cloud Translation API. The closed-source LLM condition used OpenAI \texttt{gpt-4o-mini}. The open-source condition used a Qwen 3 8B model family: 163 rows were translated locally with Ollama \texttt{qwen3:8b}, and the remaining 87 rows were completed through OpenRouter using \texttt{qwen/qwen3-8b}. The provider and model identifiers are retained in the dataset for transparency.
+
+The human-reviewed condition requires special methodological clarification. Thirty translations were produced directly through the local manual translation interface. The remaining translations were reviewed from draft translations and accepted into the final human-reviewed file after manual review. As reported below, this workflow creates high textual overlap between the human-reviewed condition and the OpenAI condition. We therefore treat the human-reviewed condition as a reviewed reference condition rather than as a fully independent human translation baseline. This distinction is central to the interpretation of OpenAI--human distances.
+
+For the two LLM-based conditions, the same translation instruction was used across items. The prompt instructed the model to preserve meaning, tone, register, named entities, dates, numbers, and paragraph breaks, and to output only the translation. Using a fixed prompt was intended to reduce prompt-induced variation, given that prompting has been shown to affect translation behaviour \cite{zhang-etal-2023-prompting,he-etal-2024-exploring}. Google was treated as a direct translation API condition and therefore did not receive the LLM-style prompt.
+
+\subsection{Data preparation and alignment}
+
+After translation, all outputs were merged using a shared item identifier. Each row in the analysis table contains the source text, source language, target language, text type, and the four corresponding translations. The final analysis covers 1,000 translated rows: 250 items multiplied by four conditions. All outputs were stored in UTF-8 and checked for empty cells, wrong-language outputs, and formatting corruption.
+
+Pre-processing was intentionally minimal. The texts were normalised only for whitespace and basic tokenisation. No spelling correction, grammatical correction, or stylistic editing was applied to the machine outputs after generation. This is important because aggressive normalisation would risk removing the stylistic signals being measured, especially punctuation, sentence segmentation, and paragraph breaks.
+
+\subsection{Quantitative stylistic analysis}
+
+The quantitative analysis focuses on features associated with translationese, simplification, and machine-translated language: sentence length, paragraph structure, entropy, lexical richness, repetition, and length-based simplification. Measures were computed for each item and then summarised by target language, condition, and text type. The analysis also produces paired machine--human deltas, which compare each machine output with the human-reviewed translation for the same source item.
+
+\paragraph{Length and paragraph measures.}
+For each output, token count, sentence count, paragraph count, mean sentence length, and mean paragraph length were calculated. A source-length ratio was also computed:
+
+\[
+\mathrm{LengthRatio}_i = \frac{|T_i|}{|S_i|}
+\]
+
+where $|T_i|$ is the number of tokens in the translation of item $i$ and $|S_i|$ is the number of tokens in the corresponding source text. This ratio is used as a proxy for expansion and compression.
+
+\paragraph{Entropy and lexical richness.}
+Token-level Shannon entropy was calculated for each translated item:
+
+\[
+H(T) = - \sum_{w \in V} p(w)\log_2 p(w)
+\]
+
+where $V$ is the vocabulary of the output and $p(w)$ is the relative frequency of token $w$. Lexical richness was estimated using type-token ratio, root type-token ratio, hapax rate, and moving-average type-token ratio with a 50-token window (MATTR-50). MATTR-50 is emphasised in the results because it is less sensitive to text length than raw type-token ratio.
+
+\paragraph{Repetition and simplification.}
+Repetition was measured using repeated token, repeated bigram, repeated trigram, and duplicate-sentence rates. Simplification was not treated as a single measure; rather, it was operationalised through lower output length, lower sentence length, lower entropy, and reduced lexical richness relative to the human-reviewed condition. The interpretation of simplification is deliberately cautious: shorter or less repetitive output is not automatically worse, and longer or higher-entropy output is not automatically better. These metrics are treated as indicators for interpretation rather than as direct quality scores.
+
+\subsection{Generated tables, figures, and qualitative analysis}
+
+The analysis pipeline generated both numerical tables and visual outputs. The numerical outputs include: a merged comparison table, a long-format metric table with 1,000 rows, condition summaries, direction summaries, text-type summaries, paragraph-specific summaries, paired deltas against the human-reviewed condition, model-distance scores, feature correlations, topic summaries, and a human--machine overlap audit. These outputs are intended to support both quantitative reporting and qualitative sampling.
+
+The visual layer consists of 16 generated SVG figures. These include dataset balance, token count, sentence length, entropy, MATTR-50, repeated bigram rate, source-length ratio, a heatmap of machine--human deltas, text-type sentence-length comparisons, paragraph entropy, model distance to the human-reviewed condition, entropy--repetition scatterplots, length--lexical richness scatterplots, token-count distributions, entropy distributions, and human--machine overlap. The paper reports the central tables directly, while the accompanying analysis package contains the full set of generated figures.
+
+Because every item was translated under all conditions, machine outputs were compared with the human-reviewed output for the same source item. We report paired deltas and ratios for the main stylistic features. Approximate effect sizes are computed over paired differences and are used descriptively rather than as definitive hypothesis tests.
+
+The quantitative analysis was complemented by qualitative close reading. Examples were selected from outputs showing extreme compression, expansion, entropy shifts, repetition increases, lexical-richness decreases, or sentence-length changes. These examples were then examined for redundancy, oversimplification, literalness, register shift, discourse smoothing, and potential named-entity or number risks.
+
+\section{Quantitative Results}
+
+\subsection{Overall stylistic profiles}
+
+Table~\ref{tab:summary} summarises the main quantitative features by target language and condition. For Arabic target texts, Google produces the longest outputs on average (22.71 tokens) and the highest mean sentence length (19.83 tokens), entropy (4.25), and MATTR-50 (0.959). The open-source condition is the most compressed in Arabic, with the lowest token count (21.80), sentence length (19.14), entropy (4.18), and source-length ratio (0.917).
+
+For English target texts, the human-reviewed condition has the highest entropy (4.43) and marginally the highest MATTR-50 (0.883). OpenAI has the highest average token count (29.98) and source-length ratio (1.282), whereas Google has the highest repeated bigram rate (0.013).
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrrr}
+\toprule
+Target & Condition & Tokens & Sent. len. & Entropy & MATTR-50 & Bigram rep. & Source ratio \\
+\midrule
+Arabic & Google & 22.71 & 19.83 & 4.25 & 0.959 & 0.0032 & 0.965 \\
+Arabic & Human-reviewed & 22.16 & 19.42 & 4.21 & 0.958 & 0.0024 & 0.936 \\
+Arabic & OpenAI & 22.09 & 19.26 & 4.20 & 0.956 & 0.0029 & 0.933 \\
+Arabic & Open-source & 21.80 & 19.14 & 4.18 & 0.956 & 0.0023 & 0.917 \\
+\midrule
+English & Google & 29.29 & 25.17 & 4.41 & 0.883 & 0.0131 & 1.256 \\
+English & Human-reviewed & 29.69 & 25.08 & 4.43 & 0.883 & 0.0105 & 1.272 \\
+English & OpenAI & 29.98 & 25.17 & 4.42 & 0.874 & 0.0127 & 1.282 \\
+English & Open-source & 29.43 & 24.47 & 4.43 & 0.879 & 0.0107 & 1.273 \\
+\bottomrule
+\end{tabular}}
+\caption{Main style metrics by target language and translation condition. Values are item-level means.}
+\label{tab:summary}
+\end{table*}
+
+\subsection{Machine outputs compared with the human-reviewed condition}
+
+Table~\ref{tab:deltas} reports paired machine--human comparisons. For Arabic target texts, Google is 3.3\% longer than the human-reviewed condition and has higher sentence length and entropy. OpenAI is nearly identical in length ratio, while the open-source condition is 1.3\% shorter and has the largest negative entropy shift. For English target texts, Google is slightly shorter than the human-reviewed condition but has higher sentence-length ratio and higher bigram repetition. OpenAI is slightly longer than the human-reviewed condition but has lower MATTR-50. Open-source is close to the human-reviewed length ratio but has shorter sentence length.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrrr}
+\toprule
+Target & Condition & Token ratio & Sent. len. ratio & Entropy delta & MATTR delta & Bigram delta \\
+\midrule
+Arabic & Google & 1.033 & 1.026 & 0.041 & 0.0007 & 0.0009 \\
+Arabic & OpenAI & 0.998 & 0.993 & -0.009 & -0.0020 & 0.0005 \\
+Arabic & Open-source & 0.987 & 0.991 & -0.032 & -0.0022 & -0.0001 \\
+\midrule
+English & Google & 0.991 & 1.011 & -0.016 & -0.0003 & 0.0026 \\
+English & OpenAI & 1.012 & 1.006 & -0.005 & -0.0089 & 0.0022 \\
+English & Open-source & 1.006 & 0.991 & -0.003 & -0.0043 & 0.0002 \\
+\bottomrule
+\end{tabular}}
+\caption{Machine outputs compared with the human-reviewed condition. Ratios above 1 indicate higher values than the human-reviewed output; deltas are absolute differences.}
+\label{tab:deltas}
+\end{table*}
+
+\subsection{Paragraph-level behaviour}
+
+Paragraph units reveal differences that are less visible when all text types are pooled. In Arabic target paragraphs, Google produces slightly longer and higher-entropy outputs than the human-reviewed condition, while open-source outputs are slightly shorter and lower in MATTR-50. In English target paragraphs, open-source outputs are shorter than the human-reviewed condition by 1.92 tokens on average, have more sentences on average (2.00 vs. 1.92), and show lower bigram repetition. Google paragraphs are also shorter than the human-reviewed condition but show slightly higher repeated bigram rates.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrrr}
+\toprule
+Target & Condition & Tokens & Sentences & Sent. len. & Entropy & MATTR-50 & Bigram rep. \\
+\midrule
+Arabic & Google & 37.16 & 1.88 & 23.82 & 5.05 & 0.938 & 0.0041 \\
+Arabic & Human-reviewed & 36.92 & 1.84 & 23.80 & 5.01 & 0.930 & 0.0061 \\
+Arabic & OpenAI & 36.92 & 1.84 & 23.80 & 5.01 & 0.930 & 0.0061 \\
+Arabic & Open-source & 36.68 & 1.88 & 23.36 & 5.00 & 0.925 & 0.0044 \\
+\midrule
+English & Google & 51.56 & 1.80 & 32.28 & 5.14 & 0.809 & 0.0286 \\
+English & Human-reviewed & 52.60 & 1.92 & 30.18 & 5.18 & 0.809 & 0.0257 \\
+English & OpenAI & 52.60 & 1.92 & 30.18 & 5.18 & 0.809 & 0.0257 \\
+English & Open-source & 50.68 & 2.00 & 28.23 & 5.16 & 0.817 & 0.0221 \\
+\bottomrule
+\end{tabular}}
+\caption{Style metrics for paragraph units only.}
+\label{tab:paragraphs}
+\end{table*}
+
+\subsection{Human--machine overlap audit}
+
+Table~\ref{tab:overlap} reports an overlap audit between the final human-reviewed file and the machine outputs. OpenAI exactly matches the human-reviewed output in 220 of 250 rows. This reflects the review workflow and has a direct consequence for interpretation: OpenAI's apparent stylistic closeness to the human-reviewed condition is not independent evidence that it naturally matches human style. Rather, it is partly an artefact of the reviewed-draft workflow. Google and open-source show much lower exact overlap.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Exact & Rate & Jaccard \\
+\midrule
+Google & 14/250 & 0.056 & 0.657 \\
+OpenAI & 220/250 & 0.880 & 0.942 \\
+Open-source & 5/250 & 0.020 & 0.551 \\
+\bottomrule
+\end{tabular}
+\caption{Overlap between final human-reviewed translations and machine outputs. Jaccard is mean token-set similarity.}
+\label{tab:overlap}
+\end{table}
+
+\section{Qualitative Analysis}
+
+The qualitative analysis examined 84 extreme examples selected from the quantitative outputs. The examples were chosen because they showed strong compression, expansion, entropy change, repetition increase, lexical-richness decrease, or sentence-length change relative to the human-reviewed condition.
+
+Several tendencies emerged. First, compression was not always negative. In some Google outputs, shorter phrasing produced acceptable journalistic concision, such as reducing a longer institutional phrase to a compact equivalent. However, compression sometimes weakened nuance or removed emphasis that was present in the source. Second, Google frequently produced fluent but slightly formulaic output, especially in English target texts, where repeated bigram rates were higher than in the human-reviewed condition. This is consistent with the quantitative finding that Google had the highest English-target bigram repetition.
+
+Third, the open-source condition often produced shorter outputs and lower entropy, especially for Arabic target texts. In qualitative terms, this sometimes resulted in concise translations, but it also produced cases where the output sounded less idiomatic or less fully elaborated in news style. Fourth, paragraph units showed that stylistic differences are not limited to sentence-level choices. Some systems preserved paragraph meaning but altered discourse rhythm by splitting, merging, or smoothing clauses. This supports analysing paragraphs separately rather than treating the whole dataset as isolated sentences.
+
+Finally, the OpenAI condition requires a different kind of qualitative interpretation. Because many final human-reviewed outputs exactly match OpenAI outputs, the qualitative comparison between those two columns is not independent for most rows. OpenAI can still be analysed as a machine condition, but its relationship to the human-reviewed condition must be reported together with the overlap audit.
+
+\section{Discussion}
+
+The results support three main observations. First, stylistic differences across translation conditions are measurable even when all systems produce generally fluent translations. Length, entropy, lexical richness, and repetition reveal distinct profiles that would be difficult to capture through adequacy-only evaluation. For Arabic target outputs, Google is relatively expansive and lexically dispersed, while the open-source condition is more compressed. For English target outputs, human-reviewed translations show the highest entropy and lexical richness, while Google shows more repeated local phrasing.
+
+Second, paragraph-level analysis adds value. Paragraph items reveal differences in sentence restructuring and discourse rhythm that are partly hidden in sentence-level averages. The open-source condition, for example, tends to produce shorter English-target paragraph outputs with slightly more sentence segmentation. Such behaviour may not be an error, but it changes the stylistic texture of news prose.
+
+Third, the overlap audit shows why workflow transparency is essential in GenAI translation research. The OpenAI condition appears closest to the human-reviewed condition in combined style-distance scores. However, the exact-match rate shows that this closeness is strongly affected by the review process. This does not invalidate the analysis, but it changes the interpretation: the human-reviewed condition should be treated as a reviewed reference condition, not as a fully independent human baseline.
+
+More broadly, the findings reinforce the need for style-sensitive evaluation. A translation can be adequate and fluent while still differing in redundancy, compression, lexical variety, or discourse organisation. These dimensions matter in news translation because they affect perceived register, information packaging, and the rhetorical character of the output.
+
+\section{Limitations}
+
+This study has several limitations. First, the dataset is relatively small, with 250 source items and 1,000 translated outputs. The results should therefore be interpreted as an exploratory corpus-based study rather than a definitive generalisation about all English--Arabic translation.
+
+Second, tokenisation is necessarily approximate. Arabic and English differ morphologically and orthographically, so token-based metrics are safest when interpreted within the same target language rather than across languages. Third, the open-source condition combines local Ollama output with OpenRouter completion for the remaining rows. The model family is consistent, but provider differences may still affect output behaviour.
+
+Fourth, and most importantly, the human-reviewed condition is not fully independent from the machine outputs. The overlap audit shows that 220 rows exactly match the OpenAI output. This must be reported in any use of the dataset. Future work should repeat the analysis with a fully independent human translation baseline or explicitly frame the human condition as post-edited or human-reviewed AI translation.
+
+Finally, the quantitative metrics used here are proxies for style. They identify patterns that require qualitative interpretation. Lower entropy, shorter length, or lower repetition is not automatically better or worse; the stylistic value of such differences depends on meaning, register, and context.
+
+\section{Conclusion}
+
+This paper presented a style-oriented comparison of English--Arabic news translation across human-reviewed, Google, OpenAI, and open-source conditions. The analysis shows that translation systems differ not only in expected quality dimensions, but also in measurable stylistic behaviour. Google tends to be more expansive and repetitive in some settings, the open-source condition often shows compression and lower entropy, and the human-reviewed condition displays higher lexical diversity for English target texts. Paragraph-level analysis further shows that discourse units reveal stylistic differences that sentence-only analysis may miss.
+
+At the same time, the study demonstrates the importance of documenting translation workflows. The high overlap between OpenAI and the human-reviewed condition changes how machine--human distances should be interpreted. For future work, a fully independent human baseline would allow stronger claims about human versus AI style. Even with this limitation, the study shows that sentence length, entropy, repetition, paragraph structure, and lexical richness provide a useful basis for richer evaluation of GenAI translation in the Arabic--English news domain.
+
+\section*{Reproducibility}
+
+The analysis package accompanying this paper contains the final 250-item dataset, four translation-output files, item-level metric tables, paired machine--human deltas, paragraph-specific summaries, human--machine overlap audits, 16 generated SVG figures, and qualitative close-reading examples. The full analysis covers 1,000 translated outputs and 750 paired machine--human comparisons.
+
+\bibliography{eamt26}
+\bibliographystyle{eamt26}
+\end{document}

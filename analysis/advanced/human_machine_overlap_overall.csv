@@ -1,0 +1,4 @@
+﻿condition,n,exact_match_count,exact_match_rate,normalized_exact_match_count,normalized_exact_match_rate,mean_token_jaccard,median_token_jaccard,high_overlap_count_jaccard_ge_0_90,high_overlap_rate_jaccard_ge_0_90
+google,250,14,0.056,15,0.06,0.6572,0.6667,27,0.108
+openai,250,220,0.88,220,0.88,0.9416,1.0,220,0.88
+opensource,250,5,0.02,5,0.02,0.5509,0.5484,10,0.04

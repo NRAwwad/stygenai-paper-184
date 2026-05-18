@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & $N$ & Exact matches & Exact rate & Mean Jaccard \\
+\midrule
+Google & 250 & 14 & 0.056 & 0.6572 \\
+OpenAI & 250 & 220 & 0.880 & 0.9416 \\
+Open-source & 250 & 5 & 0.020 & 0.5509 \\
+\bottomrule
+\end{tabular}
+\caption{Surface similarity between final human-reviewed translations and machine outputs across the full 250-item study set. Jaccard is mean token-set similarity.}
+\label{tab:overlap-corrected}
+\end{table}

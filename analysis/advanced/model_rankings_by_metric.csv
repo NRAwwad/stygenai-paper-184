@@ -1,0 +1,49 @@
+﻿target_language,metric,rank_high_to_low,condition,value,meaning
+ar,token_count_mean,1,google,22.712,higher means longer output
+ar,token_count_mean,2,human,22.16,higher means longer output
+ar,token_count_mean,3,openai,22.088,higher means longer output
+ar,token_count_mean,4,opensource,21.8,higher means longer output
+ar,mean_sentence_length_mean,1,google,19.828,higher means longer sentences
+ar,mean_sentence_length_mean,2,human,19.416,higher means longer sentences
+ar,mean_sentence_length_mean,3,openai,19.26,higher means longer sentences
+ar,mean_sentence_length_mean,4,opensource,19.136,higher means longer sentences
+ar,token_entropy_mean,1,google,4.2495,higher means more token uncertainty/diversity
+ar,token_entropy_mean,2,human,4.2087,higher means more token uncertainty/diversity
+ar,token_entropy_mean,3,openai,4.1998,higher means more token uncertainty/diversity
+ar,token_entropy_mean,4,opensource,4.1763,higher means more token uncertainty/diversity
+ar,mattr_50_mean,1,google,0.9591,higher means richer moving-window vocabulary
+ar,mattr_50_mean,2,human,0.9583,higher means richer moving-window vocabulary
+ar,mattr_50_mean,3,openai,0.9563,higher means richer moving-window vocabulary
+ar,mattr_50_mean,4,opensource,0.9561,higher means richer moving-window vocabulary
+ar,repeated_bigram_rate_mean,1,google,0.0032,higher means more local repetition
+ar,repeated_bigram_rate_mean,2,openai,0.0029,higher means more local repetition
+ar,repeated_bigram_rate_mean,3,human,0.0024,higher means more local repetition
+ar,repeated_bigram_rate_mean,4,opensource,0.0023,higher means more local repetition
+ar,token_ratio_to_source_mean,1,google,0.9652,higher means more expansion relative to source
+ar,token_ratio_to_source_mean,2,human,0.9355,higher means more expansion relative to source
+ar,token_ratio_to_source_mean,3,openai,0.9329,higher means more expansion relative to source
+ar,token_ratio_to_source_mean,4,opensource,0.917,higher means more expansion relative to source
+en,token_count_mean,1,openai,29.976,higher means longer output
+en,token_count_mean,2,human,29.688,higher means longer output
+en,token_count_mean,3,opensource,29.432,higher means longer output
+en,token_count_mean,4,google,29.288,higher means longer output
+en,mean_sentence_length_mean,1,google,25.1727,higher means longer sentences
+en,mean_sentence_length_mean,2,openai,25.1713,higher means longer sentences
+en,mean_sentence_length_mean,3,human,25.0793,higher means longer sentences
+en,mean_sentence_length_mean,4,opensource,24.4736,higher means longer sentences
+en,token_entropy_mean,1,human,4.4297,higher means more token uncertainty/diversity
+en,token_entropy_mean,2,opensource,4.4266,higher means more token uncertainty/diversity
+en,token_entropy_mean,3,openai,4.4248,higher means more token uncertainty/diversity
+en,token_entropy_mean,4,google,4.4141,higher means more token uncertainty/diversity
+en,mattr_50_mean,1,human,0.8833,higher means richer moving-window vocabulary
+en,mattr_50_mean,2,google,0.883,higher means richer moving-window vocabulary
+en,mattr_50_mean,3,opensource,0.879,higher means richer moving-window vocabulary
+en,mattr_50_mean,4,openai,0.8744,higher means richer moving-window vocabulary
+en,repeated_bigram_rate_mean,1,google,0.0131,higher means more local repetition
+en,repeated_bigram_rate_mean,2,openai,0.0127,higher means more local repetition
+en,repeated_bigram_rate_mean,3,opensource,0.0107,higher means more local repetition
+en,repeated_bigram_rate_mean,4,human,0.0105,higher means more local repetition
+en,token_ratio_to_source_mean,1,openai,1.2822,higher means more expansion relative to source
+en,token_ratio_to_source_mean,2,opensource,1.2727,higher means more expansion relative to source
+en,token_ratio_to_source_mean,3,human,1.2716,higher means more expansion relative to source
+en,token_ratio_to_source_mean,4,google,1.2563,higher means more expansion relative to source

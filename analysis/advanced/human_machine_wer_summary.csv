@@ -1,0 +1,4 @@
+﻿condition,n,reference_tokens,hypothesis_tokens,substitutions,insertions,deletions,edit_distance,mean_wer,median_wer,corpus_wer,min_wer,max_wer,zero_wer_count,zero_wer_rate,mean_reference_tokens,mean_hypothesis_tokens
+google,250,6481,6500,1298,374,355,2027,0.3196,0.2857,0.3128,0.0,1.0,15,0.06,25.924,26.0
+openai,250,6481,6508,299,76,49,424,0.0603,0.0,0.0654,0.0,0.88,220,0.88,25.924,26.032
+opensource,250,6481,6404,1819,367,444,2630,0.4269,0.4,0.4058,0.0,1.2941,5,0.02,25.924,25.616

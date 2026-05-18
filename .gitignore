@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets and credentials
+.env
+*.env
+*credentials*.json
+*service-account*.json
+*.key
+
+# Local runtime outputs outside the packaged data/outputs folders
+.streamlit/
+
+# macOS/editor noise
+.DS_Store

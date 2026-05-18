@@ -1,0 +1,7 @@
+﻿condition,target_language,n,reference_tokens,hypothesis_tokens,substitutions,insertions,deletions,edit_distance,mean_wer,median_wer,corpus_wer,min_wer,max_wer,zero_wer_count,zero_wer_rate,mean_reference_tokens,mean_hypothesis_tokens
+google,ar,125,2770,2839,778,195,126,1099,0.3982,0.3846,0.3968,0.0,1.0,6,0.048,22.16,22.712
+google,en,125,3711,3661,520,179,229,928,0.241,0.2308,0.2501,0.0,0.7647,9,0.072,29.688,29.288
+openai,ar,125,2770,2761,126,17,26,169,0.0533,0.0,0.061,0.0,0.7241,113,0.904,22.16,22.088
+openai,en,125,3711,3747,173,59,23,255,0.0674,0.0,0.0687,0.0,0.88,107,0.856,29.688,29.976
+opensource,ar,125,2770,2725,1120,155,200,1475,0.5392,0.5333,0.5325,0.0,1.0909,1,0.008,22.16,21.8
+opensource,en,125,3711,3679,699,212,244,1155,0.3147,0.3056,0.3112,0.0,1.2941,4,0.032,29.688,29.432

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="440" viewBox="0 0 1050 440">
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#111827}
+.title{font-size:22px;font-weight:700}
+.subtitle{font-size:13px;fill:#4b5563}
+.axis{stroke:#374151;stroke-width:1}
+.grid{stroke:#e5e7eb;stroke-width:1}
+.tick{font-size:11px;fill:#4b5563}
+.label{font-size:12px;fill:#374151}
+.legend{font-size:12px;fill:#111827}
+</style>
+<text class="title" x="210" y="34">Machine Conditions Compared With Human</text>
+<text class="subtitle" x="210" y="56">Blue means higher than human; red means lower than human. Ratios are centered at 1.0.</text>
+<text class="tick" x="290.0" y="64" text-anchor="middle">Len ratio</text>
+<text class="tick" x="450.0" y="64" text-anchor="middle">Sent len ratio</text>
+<text class="tick" x="610.0" y="64" text-anchor="middle">Entropy delta</text>
+<text class="tick" x="770.0" y="64" text-anchor="middle">MATTR delta</text>
+<text class="tick" x="930.0" y="64" text-anchor="middle">Bigram rep delta</text>
+<text class="label" x="200" y="107.6" text-anchor="end">Arabic target - Google</text>
+<rect x="210.0" y="78.0" width="158.0" height="49.2" fill="#2563eb"/>
+<text class="tick" x="290.0" y="107.6" text-anchor="middle">1.033</text>
+<rect x="370.0" y="78.0" width="158.0" height="49.2" fill="#2563eb"/>
+<text class="tick" x="450.0" y="107.6" text-anchor="middle">1.026</text>
+<rect x="530.0" y="78.0" width="158.0" height="49.2" fill="#2563eb"/>
+<text class="tick" x="610.0" y="107.6" text-anchor="middle">0.041</text>
+<rect x="690.0" y="78.0" width="158.0" height="49.2" fill="#e8eefa"/>
+<text class="tick" x="770.0" y="107.6" text-anchor="middle">0.001</text>
+<rect x="850.0" y="78.0" width="158.0" height="49.2" fill="#b0c6f5"/>
+<text class="tick" x="930.0" y="107.6" text-anchor="middle">0.001</text>
+<text class="label" x="200" y="158.8" text-anchor="end">Arabic target - OpenAI</text>
+<rect x="210.0" y="129.2" width="158.0" height="49.2" fill="#f7eced"/>
+<text class="tick" x="290.0" y="158.8" text-anchor="middle">0.998</text>
+<rect x="370.0" y="129.2" width="158.0" height="49.2" fill="#f1c3c3"/>
+<text class="tick" x="450.0" y="158.8" text-anchor="middle">0.993</text>
+<rect x="530.0" y="129.2" width="158.0" height="49.2" fill="#f3cbcc"/>
+<text class="tick" x="610.0" y="158.8" text-anchor="middle">-0.009</text>
+<rect x="690.0" y="129.2" width="158.0" height="49.2" fill="#f2cacb"/>
+<text class="tick" x="770.0" y="158.8" text-anchor="middle">-0.002</text>
+<rect x="850.0" y="129.2" width="158.0" height="49.2" fill="#d0ddf8"/>
+<text class="tick" x="930.0" y="158.8" text-anchor="middle">0.001</text>
+<text class="label" x="200" y="209.9" text-anchor="end">Arabic target - Open-source</text>
+<rect x="210.0" y="180.3" width="158.0" height="49.2" fill="#eda5a5"/>
+<text class="tick" x="290.0" y="209.9" text-anchor="middle">0.987</text>
+<rect x="370.0" y="180.3" width="158.0" height="49.2" fill="#f0b5b6"/>
+<text class="tick" x="450.0" y="209.9" text-anchor="middle">0.991</text>
+<rect x="530.0" y="180.3" width="158.0" height="49.2" fill="#e25151"/>
+<text class="tick" x="610.0" y="209.9" text-anchor="middle">-0.032</text>
+<rect x="690.0" y="180.3" width="158.0" height="49.2" fill="#f2c6c6"/>
+<text class="tick" x="770.0" y="209.9" text-anchor="middle">-0.002</text>
+<rect x="850.0" y="180.3" width="158.0" height="49.2" fill="#f8f2f3"/>
+<text class="tick" x="930.0" y="209.9" text-anchor="middle">-0.000</text>
+<text class="label" x="200" y="261.1" text-anchor="end">English target - Google</text>
+<rect x="210.0" y="231.5" width="158.0" height="49.2" fill="#f1c1c1"/>
+<text class="tick" x="290.0" y="261.1" text-anchor="middle">0.991</text>
+<rect x="370.0" y="231.5" width="158.0" height="49.2" fill="#a1bbf4"/>
+<text class="tick" x="450.0" y="261.1" text-anchor="middle">1.011</text>
+<rect x="530.0" y="231.5" width="158.0" height="49.2" fill="#eea9a9"/>
+<text class="tick" x="610.0" y="261.1" text-anchor="middle">-0.016</text>
+<rect x="690.0" y="231.5" width="158.0" height="49.2" fill="#f8f3f4"/>
+<text class="tick" x="770.0" y="261.1" text-anchor="middle">-0.000</text>
+<rect x="850.0" y="231.5" width="158.0" height="49.2" fill="#2563eb"/>
+<text class="tick" x="930.0" y="261.1" text-anchor="middle">0.003</text>
+<text class="label" x="200" y="312.2" text-anchor="end">English target - OpenAI</text>
+<rect x="210.0" y="282.7" width="158.0" height="49.2" fill="#abc3f5"/>
+<text class="tick" x="290.0" y="312.2" text-anchor="middle">1.012</text>
+<rect x="370.0" y="282.7" width="158.0" height="49.2" fill="#c6d6f7"/>
+<text class="tick" x="450.0" y="312.2" text-anchor="middle">1.006</text>
+<rect x="530.0" y="282.7" width="158.0" height="49.2" fill="#f6e0e1"/>
+<text class="tick" x="610.0" y="312.2" text-anchor="middle">-0.005</text>
+<rect x="690.0" y="282.7" width="158.0" height="49.2" fill="#dc2626"/>
+<text class="tick" x="770.0" y="312.2" text-anchor="middle">-0.009</text>
+<rect x="850.0" y="282.7" width="158.0" height="49.2" fill="#467aed"/>
+<text class="tick" x="930.0" y="312.2" text-anchor="middle">0.002</text>
+<text class="label" x="200" y="363.4" text-anchor="end">English target - Open-source</text>
+<rect x="210.0" y="333.8" width="158.0" height="49.2" fill="#d4e0f8"/>
+<text class="tick" x="290.0" y="363.4" text-anchor="middle">1.006</text>
+<rect x="370.0" y="333.8" width="158.0" height="49.2" fill="#efb2b2"/>
+<text class="tick" x="450.0" y="363.4" text-anchor="middle">0.991</text>
+<rect x="530.0" y="333.8" width="158.0" height="49.2" fill="#f7e9ea"/>
+<text class="tick" x="610.0" y="363.4" text-anchor="middle">-0.003</text>
+<rect x="690.0" y="333.8" width="158.0" height="49.2" fill="#eb9494"/>
+<text class="tick" x="770.0" y="363.4" text-anchor="middle">-0.004</text>
+<rect x="850.0" y="333.8" width="158.0" height="49.2" fill="#e9eefa"/>
+<text class="tick" x="930.0" y="363.4" text-anchor="middle">0.000</text>
+</svg>

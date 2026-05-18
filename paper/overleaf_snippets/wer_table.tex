@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Condition & $N$ & Mean WER & Corpus WER & Median WER & Zero-WER \\
+\midrule
+Google & 250 & 0.3196 & 0.3128 & 0.2857 & 15/250 \\
+OpenAI & 250 & 0.0603 & 0.0654 & 0.0000 & 220/250 \\
+Open-source & 250 & 0.4269 & 0.4058 & 0.4000 & 5/250 \\
+\bottomrule
+\end{tabular}
+\caption{Word error rate between machine outputs and the final human-reviewed translations. Lower WER indicates closer token-level similarity to the human-reviewed condition.}
+\label{tab:wer}
+\end{table}
