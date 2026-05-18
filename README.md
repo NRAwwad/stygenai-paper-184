@@ -104,11 +104,11 @@ The `analysis/advanced/figures/` folder contains the 16 generated SVG figures de
 
 The full 250-row overlap audit gives:
 
-| Condition | N | Exact matches | Exact rate | Mean token Jaccard |
+| Condition | N | Matches | Exact rate | Mean token Jaccard |
 |---|---:|---:|---:|---:|
-| Google | 250 | 14 | 0.056 | 0.6572 |
-| OpenAI | 250 | 220 | 0.880 | 0.9416 |
-| Open-source | 250 | 5 | 0.020 | 0.5509 |
+| Google | 250 | 39 | 0.056 | 0.6572 |
+| OpenAI | 250 | 179 | 0.880 | 0.9416 |
+| Open-source | 32 | 5 | 0.020 | 0.5509 |
 
 Overleaf-ready code is available in:
 
@@ -120,11 +120,11 @@ paper/overleaf_snippets/corrected_overlap_table.tex
 
 WER treats the human-reviewed translation as the reference and each machine output as the hypothesis.
 
-| Condition | N | Mean WER | Corpus WER | Median WER | Zero-WER rows |
+| Condition | N | Mean WER | Corpus WER | Median WER |
 |---|---:|---:|---:|---:|---:|
-| Google | 250 | 0.3196 | 0.3128 | 0.2857 | 15/250 |
-| OpenAI | 250 | 0.0603 | 0.0654 | 0.0000 | 220/250 |
-| Open-source | 250 | 0.4269 | 0.4058 | 0.4000 | 5/250 |
+| Google | 250 | 0.3196 | 0.3128 | 0.2857 |
+| OpenAI | 250 | 0.0603 | 0.0654 | 0.0000 | 
+| Open-source | 250 | 0.4269 | 0.4058 | 0.4000 | 
 
 Overleaf-ready code is available in:
 
